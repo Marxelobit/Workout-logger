@@ -1,12 +1,23 @@
 // Small pieces shared by several screens.
 import { html, useEffect, useRef, useState } from '../vendor/preact-htm.js';
 import { KINDS } from './exercises.js';
-import { allExercises, plain } from './logic.js';
+import { allExercises, dayKey, plain } from './logic.js';
 import { getState, newId, update } from './store.js';
 
 /* ---------- Navigation ---------- */
 
 export const go = (screen) => { location.hash = screen; };
+
+/** Today's day key. iOS keeps the app open for days, so it is checked again every time the app comes back. */
+export function useToday() {
+  const [today, setToday] = useState(() => dayKey(Date.now()));
+  useEffect(() => {
+    const check = () => setToday(dayKey(Date.now()));
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
+  }, []);
+  return today;
+}
 
 /* ---------- Icons ---------- */
 
@@ -15,6 +26,9 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14',
   down: 'M5 9l7 7 7-7',
   up: 'M5 15l7-7 7 7',
+  left: 'M15 5l-7 7 7 7',
+  right: 'M9 5l7 7-7 7',
+  food: 'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 10h4',
   settings: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
   heart: 'M12 20.5C6 16.5 3.5 13 3.5 9.3A4.6 4.6 0 0 1 12 6.8A4.6 4.6 0 0 1 20.5 9.3C20.5 13 18 16.5 12 20.5z',

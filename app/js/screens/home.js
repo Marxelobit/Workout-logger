@@ -1,8 +1,9 @@
-import { html } from '../../vendor/preact-htm.js';
+import { html, useState } from '../../vendor/preact-htm.js';
 import { startRoutine } from '../actions.js';
 import { countSets, dayKey, nextRoutine, trainedDays } from '../logic.js';
 import { useStore } from '../store.js';
-import { Flower, Icon, go } from '../ui.js';
+import { Flower, Icon, go, useToday } from '../ui.js';
+import { MealSheet } from './meals.js';
 
 const LETTERS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const DAYS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
@@ -32,6 +33,18 @@ function NextWorkout({ state, trainedToday }) {
     </section>`;
 }
 
+function TodayMeals({ meals }) {
+  const today = useToday();
+  const [writing, setWriting] = useState(false);
+  const count = meals.filter((m) => m.day === today).length;
+  return html`
+    <section class="card row">
+      <button class="plain grow" onClick=${() => go('comidas')}><h2>Comidas de hoy</h2><span class="soft">${count === 0 ? 'Aún no has apuntado nada' : count === 1 ? '1 apuntada' : `${count} apuntadas`}</span></button>
+      <button class="secondary small" onClick=${() => setWriting(true)}>Apuntar</button>
+      ${writing && html`<${MealSheet} day=${today} onClose=${() => setWriting(false)} />`}
+    </section>`;
+}
+
 export function Home() {
   const state = useStore();
   const now = Date.now();
@@ -55,6 +68,7 @@ export function Home() {
             <div key=${i} class=${`${on ? 'on' : ''} ${i === today ? 'today' : ''}`} role="img" aria-label=${`${DAYS[i]}: ${on ? 'entrenado' : 'sin entreno'}`}><span>${on && html`<${Icon} name="check" size=${16} width=${3.5} />`}</span>${LETTERS[i]}</div>`)}
         </div>
         <${NextWorkout} state=${state} trainedToday=${week[today]} />
+        <${TodayMeals} meals=${state.meals} />
         ${last && html`
           <section class="card row">
             <div><h2>Último entreno</h2><div class="soft">${last.name}, ${dayKey(last.startedAt) === dayKey(now) ? 'hoy' : new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'short' }).format(last.startedAt)}, ${countSets(last.exercises)} series</div></div>

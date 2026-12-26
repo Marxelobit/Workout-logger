@@ -2,6 +2,7 @@
 // If accounts and sync arrive later, this is the file that changes.
 import { useEffect, useState } from '../vendor/preact-htm.js';
 import { STARTER_ROUTINES } from './exercises.js';
+import { STARTER_MOMENTS } from './meals.js';
 
 const KEY = 'flor.data';
 
@@ -11,6 +12,8 @@ export const DEFAULTS = {
   routines: STARTER_ROUTINES,
   customExercises: [],
   workouts: [], // newest first
+  meals: [], // newest first
+  moments: STARTER_MOMENTS,
   active: null, // the workout in progress
 };
 

@@ -1,6 +1,6 @@
 # Flor
 
-PWA para entrenar en casa y en la piscina. Fase 2: entrenos. El nombre es provisional.
+PWA para entrenar en casa y en la piscina, con un diario de comidas sin calorías. El nombre es provisional.
 
 ## Estructura
 
@@ -14,11 +14,12 @@ app/                  lo que se sube al hosting (y nada más)
   js/store.js         único archivo que sabe dónde se guardan los datos
   js/logic.js         cálculos puros: semanas, récords, sesiones, copias
   js/exercises.js     lista de ejercicios y rutinas iniciales
+  js/meals.js         cálculos puros del diario de comidas
   js/ui.js            piezas compartidas (flor, botones, paneles, sonido)
   js/actions.js       acciones compartidas
   js/screens/         una pantalla por archivo
   vendor/             Preact + htm, copiado para no depender de internet
-tests/logic.test.js   pruebas de los cálculos
+tests/                pruebas de los cálculos
 tools/release.py      sella la versión (lo ejecuta GitHub al publicar)
 ```
 
@@ -45,4 +46,5 @@ Mantén siempre la misma dirección: los datos van ligados a ella. Para cambiar 
 - **JavaScript y no Python.** Una app que funciona sin conexión se ejecuta en el navegador del móvil, y ahí Python no corre de forma nativa. Python queda para las herramientas y para el servidor de notificaciones de la fase 4.
 - **Sin paso de compilación.** Lo que ves en `app/` es lo que se ejecuta.
 - **Datos en `localStorage`.** Una sola usuaria y poco volumen. Si algún día hay cuentas o fotos, cambia `store.js`.
+- **Añadir datos nuevos no cambia `version`.** Lo que falte en un móvil o en una copia antigua se rellena con `DEFAULTS`, así una actualización nunca borra entrenos.
 - **Los récords y la flor se calculan del historial**, no se guardan aparte. Así, borrar o corregir un entreno siempre cuadra.

@@ -16,6 +16,9 @@ async function exportBackup() {
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 }
 
+const count = (list, one, many) => `${list.length} ${list.length === 1 ? one : many}`;
+const contents = ({ workouts, routines, meals }) => `${count(workouts, 'entreno', 'entrenos')}, ${count(routines, 'rutina', 'rutinas')} y ${count(meals, 'comida', 'comidas')}`;
+
 function Backup() {
   const input = useRef(null);
   const [backup, setBackup] = useState(null);
@@ -36,7 +39,7 @@ function Backup() {
       <input ref=${input} type="file" accept=".json,application/json" hidden onChange=${choose} />
       ${backup && html`
         <${Sheet} title="Recuperar copia" onClose=${() => setBackup(null)}>
-          <p>La copia tiene ${backup.workouts.length} entrenos y ${backup.routines.length} rutinas. Sustituirá todo lo que hay ahora en este móvil (${getState().workouts.length} entrenos).</p>
+          <p>La copia tiene ${contents(backup)}. Sustituirá todo lo que hay ahora en este móvil: ${contents(getState())}.</p>
           <button class="primary" onClick=${restore}>Sustituir mis datos</button>
         <//>`}
     </section>`;

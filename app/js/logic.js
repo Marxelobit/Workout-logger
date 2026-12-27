@@ -1,5 +1,6 @@
 // Pure functions: no screen, no storage. Everything here is covered by tests/logic.test.js.
 import { BUILT_IN, KINDS } from './exercises.js';
+import { sortMeals, validMeal, validMoments } from './meals.js';
 
 /* ---------- Text and numbers ---------- */
 
@@ -184,10 +185,12 @@ const validWorkout = (w) => isObject(w) && isText(w.id) && isText(w.name) && isA
 /** Checks a backup before it replaces the current data. Returns the clean state, or null if it is not valid. */
 export function readBackup(data, defaults) {
   if (!isObject(data) || data.version !== defaults.version || !isObject(data.settings)) return null;
-  const { routines, customExercises, workouts, settings } = data;
+  // Copies made before the food diary existed have no meals or moments.
+  const { routines, customExercises, workouts, settings, meals = [], moments = defaults.moments } = data;
   if (![routines, customExercises, workouts].every(Array.isArray)) return null;
   if (!routines.every(validRoutine) || !customExercises.every(validExercise) || !workouts.every(validWorkout)) return null;
+  if (!Array.isArray(meals) || !meals.every(validMeal) || !validMoments(moments)) return null;
   const { weeklyGoal, rest, sound } = { ...defaults.settings, ...settings };
   if (!Number.isInteger(weeklyGoal) || weeklyGoal < 1 || weeklyGoal > 7 || !isAmount(rest)) return null;
-  return { ...defaults, settings: { weeklyGoal, rest, sound: !!sound }, routines, customExercises, workouts: sortWorkouts(workouts), active: null };
+  return { ...defaults, settings: { weeklyGoal, rest, sound: !!sound }, routines, customExercises, workouts: sortWorkouts(workouts), meals: sortMeals(meals), moments, active: null };
 }

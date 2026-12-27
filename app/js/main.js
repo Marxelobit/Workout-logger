@@ -3,6 +3,7 @@ import { didSaveFail, getState, useStore } from './store.js';
 import { Icon, Toast, go } from './ui.js';
 import { Done } from './screens/done.js';
 import { Home } from './screens/home.js';
+import { Meals } from './screens/meals.js';
 import { Progress } from './screens/progress.js';
 import { Routines } from './screens/routines.js';
 import { Session } from './screens/session.js';
@@ -11,6 +12,7 @@ import { Settings } from './screens/settings.js';
 const TABS = [
   { id: 'hoy', name: 'Hoy', icon: 'home', screen: Home },
   { id: 'entreno', name: 'Entreno', icon: 'heart', screen: Routines },
+  { id: 'comidas', name: 'Comidas', icon: 'food', screen: Meals },
   { id: 'progreso', name: 'Progreso', icon: 'bars', screen: Progress },
 ];
 

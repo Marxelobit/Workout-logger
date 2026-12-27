@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { STARTER_ROUTINES } from '../app/js/exercises.js';
 import * as L from '../app/js/logic.js';
+import { STARTER_MOMENTS } from '../app/js/meals.js';
 
 const at = (y, m, d, h = 12) => new Date(y, m - 1, d, h).getTime();
-const DEFAULTS = { version: 1, settings: { weeklyGoal: 3, rest: 60, sound: true }, routines: STARTER_ROUTINES, customExercises: [], workouts: [], active: null };
+const DEFAULTS = { version: 1, settings: { weeklyGoal: 3, rest: 60, sound: true }, routines: STARTER_ROUTINES, customExercises: [], workouts: [], meals: [], moments: STARTER_MOMENTS, active: null };
 const workout = (id, startedAt, sets, extra = {}) => ({ id, name: 'W', routineId: null, startedAt, durationSec: 60, exercises: [{ exerciseId: 'squat', name: 'Sentadillas', place: 'Casa', kind: 'reps', sets }], ...extra });
 
 test('reads numbers with comma or dot and rejects the rest', () => {

@@ -24,7 +24,7 @@ function formatAmount({ kind, amount }) {
 
 function headline(recap, goal, current) {
   const days = recap.trainedDays.filter(Boolean).length;
-  if (days >= goal) return ['¡Flor completa!', `${count(days, 'día', 'días')} de ejercicio. Objetivo cumplido.`];
+  if (days >= goal) return ['Flor completa', `${count(days, 'día', 'días')} de ejercicio. Objetivo cumplido.`];
   if (days) return [`${count(days, 'día', 'días')} de ejercicio`, current ? 'Y la semana aún no ha terminado.' : 'Cada día que te has movido cuenta.'];
   if (recap.empty) return [current ? 'Semana por estrenar' : 'Semana en blanco', current ? 'Lo que apuntes irá saliendo aquí.' : 'No apuntaste nada esa semana.'];
   return ['Semana tranquila', 'Sin entrenos, pero con tu diario de comidas.'];

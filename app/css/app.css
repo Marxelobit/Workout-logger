@@ -44,6 +44,7 @@ button:disabled { cursor: default; }
 .stack { display: flex; flex-direction: column; gap: 14px; }
 .row > .grow, .grow { flex: 1; }
 .block { display: block; }
+.nowrap { white-space: nowrap; }
 .soft { color: var(--soft); font-size: 15px; }
 .right { flex: none; text-align: right; max-width: 55%; }
 .card { background: #fff; border-radius: 24px; padding: 16px 18px; }
@@ -156,6 +157,23 @@ nav button[aria-current=page] { color: var(--strong); }
 .eat-days i { height: 14px; border-radius: 5px; }
 .eat-days span { padding-top: 3px; }
 
+/* ---------- Weekly recap ---------- */
+.recap-link { display: flex; align-items: center; gap: 10px; background: #e9e0ff; text-align: left; }
+.recap .hero h1 { font-size: 30px; }
+.recap .stats { justify-content: space-between; gap: 12px; white-space: nowrap; margin: 14px 0 18px; }
+.recap .week { margin-bottom: 8px; }
+.recap h3 { margin: 14px 0 0; font-size: 15px; font-weight: 700; }
+.rate-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0 10px; }
+.rate-counts .tag { margin: 0; padding: 12px 4px; border-radius: 18px; text-align: center; line-height: 1.2; }
+.rate-counts strong { display: block; font: 700 28px/1.1 var(--title); }
+.compare { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.compare th, .compare td { padding: 10px 0; text-align: right; border-bottom: 1px solid var(--line); }
+.compare th:first-child { text-align: left; }
+.compare th { font-weight: 400; }
+.compare thead th { color: var(--soft); font-size: 14px; }
+.compare td:last-child { font-weight: 700; }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+
 /* ---------- Routines ---------- */
 .routine { display: flex; align-items: center; gap: 14px; border-radius: 24px; background: var(--pink); padding: 18px 18px 8px; }
 .routine h2 { font-size: 22px; }
@@ -208,6 +226,8 @@ nav button[aria-current=page] { color: var(--strong); }
 .pop { animation: pop .28s ease-out; }
 @media (max-width: 350px) {
   .hero h1 { font-size: 26px; }
+  .recap .hero h1 { font-size: 17px; }
+  .recap .stats { font-size: 19px; }
   .two .set { grid-template-columns: 28px 1fr 54px 54px 44px; gap: 5px; }
   .set.head { font-size: 13px; }
 }

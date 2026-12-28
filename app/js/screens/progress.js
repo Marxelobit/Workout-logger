@@ -5,6 +5,7 @@ import { allRecords, countSets, dayKey, findExercise, formatClock, formatNumber,
 import { getState, update, useStore } from '../store.js';
 import { ConfirmButton, Sheet, toast } from '../ui.js';
 import { EatingWeek } from './meals.js';
+import { RecapCard } from './recap.js';
 
 const PAGE = 20;
 const formatDay = (time) => new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }).format(time);
@@ -48,10 +49,11 @@ export function Progress() {
   const [open, setOpen] = useState(null);
   const [shown, setShown] = useState(PAGE);
   const records = allRecords(workouts);
-  if (!workouts.length) return html`<main class="scroll content top"><h1>Tu progreso</h1><p class="soft">Aquí verás tus entrenos y tus récords en cuanto termines el primero.</p><${EatingWeek} /></main>`;
+  if (!workouts.length) return html`<main class="scroll content top"><h1>Tu progreso</h1><p class="soft">Aquí verás tus entrenos y tus récords en cuanto termines el primero.</p><${RecapCard} /><${EatingWeek} /></main>`;
   return html`
     <main class="scroll content top">
       <h1>${workouts.length === 1 ? 'Tu primer entreno' : `${workouts.length} entrenos hechos`}</h1>
+      <${RecapCard} />
       <${EatingWeek} />
       <section class="card">
         <h2>Últimos entrenos</h2>

@@ -2,9 +2,8 @@ import { html, useEffect, useState } from '../../vendor/preact-htm.js';
 import { dayKey, plain, weekKeys } from '../logic.js';
 import { RATES, STARTER_MOMENTS, countRates, dayTime, frequentMeals, groupDay, guessMoment, shiftDay, sortMeals, suggestTime } from '../meals.js';
 import { getState, newId, update, useStore } from '../store.js';
-import { Chips, ConfirmButton, Icon, Sheet, toast, useToday } from '../ui.js';
+import { Chips, ConfirmButton, Icon, LETTERS, Sheet, toast, useToday } from '../ui.js';
 
-const LETTERS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const longDay = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 const shortDay = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
 
@@ -158,21 +157,27 @@ export function Meals() {
     </main>`;
 }
 
-/** Card for the progress screen: one block per rated meal, stacked by day. */
+/** One block per rated meal, stacked by day. */
+export function RatedDays({ meals, week }) {
+  const rates = countRates(meals, week);
+  return html`
+    <div class="eat-days" role="img" aria-label=${`Comidas valoradas por día: ${RATES.map((r) => `${rates[r.id]} ${r.low}`).join(', ')}`}>
+      ${week.map((key, i) => {
+        const day = countRates(meals, [key]);
+        return html`<div key=${key}>${['junk', 'mid', 'good'].flatMap((id) => Array.from({ length: day[id] }, (_, n) => html`<i key=${id + n} class=${id} />`))}<span>${LETTERS[i]}</span></div>`;
+      })}
+    </div>`;
+}
+
+/** Card for the progress screen. */
 export function EatingWeek() {
   const { meals } = useStore();
   const week = weekKeys(dayTime(useToday())), rates = countRates(meals, week);
   if (!rates.total) return null;
-  const label = `Comidas valoradas esta semana: ${RATES.map((r) => `${rates[r.id]} ${r.low}`).join(', ')}`;
   return html`
     <section class="card">
       <h2>Cómo comes esta semana</h2>
-      <div class="eat-days" role="img" aria-label=${label}>
-        ${week.map((key, i) => {
-          const day = countRates(meals, [key]);
-          return html`<div key=${key}>${['junk', 'mid', 'good'].flatMap((id) => Array.from({ length: day[id] }, (_, n) => html`<i key=${id + n} class=${id} />`))}<span>${LETTERS[i]}</span></div>`;
-        })}
-      </div>
+      <${RatedDays} meals=${meals} week=${week} />
       <div class="rate-legend">${RATES.map((r) => html`<span key=${r.id}><i class=${`dot ${r.id}`} />${rates[r.id]} ${r.low}</span>`)}</div>
     </section>`;
 }

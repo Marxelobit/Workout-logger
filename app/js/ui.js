@@ -55,6 +55,18 @@ export function Flower({ done, goal }) {
     </div>`;
 }
 
+/* ---------- Days of the week ---------- */
+
+export const LETTERS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+export const DAYS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+
+/** One circle per day, ticked when there was a workout. `today` is the position of today, or -1 in other weeks. */
+export const TrainedWeek = ({ days, today = -1 }) => html`
+  <div class="week">
+    ${days.map((on, i) => html`
+      <div key=${i} class=${`${on ? 'on' : ''} ${i === today ? 'today' : ''}`} role="img" aria-label=${`${DAYS[i]}: ${on ? 'entrenado' : 'sin entreno'}`}><span>${on && html`<${Icon} name="check" size=${16} width=${3.5} />`}</span>${LETTERS[i]}</div>`)}
+  </div>`;
+
 /* ---------- Buttons, choices and sheets ---------- */
 
 export const Chips = ({ label, options, value, onPick }) => html`

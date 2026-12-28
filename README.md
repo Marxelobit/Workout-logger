@@ -15,6 +15,7 @@ app/                  lo que se sube al hosting (y nada más)
   js/logic.js         cálculos puros: semanas, récords, sesiones, copias
   js/exercises.js     lista de ejercicios y rutinas iniciales
   js/meals.js         cálculos puros del diario de comidas
+  js/recap.js         cálculos puros del recap semanal
   js/ui.js            piezas compartidas (flor, botones, paneles, sonido)
   js/actions.js       acciones compartidas
   js/screens/         una pantalla por archivo
@@ -47,4 +48,5 @@ Mantén siempre la misma dirección: los datos van ligados a ella. Para cambiar 
 - **Sin paso de compilación.** Lo que ves en `app/` es lo que se ejecuta.
 - **Datos en `localStorage`.** Una sola usuaria y poco volumen. Si algún día hay cuentas o fotos, cambia `store.js`.
 - **Añadir datos nuevos no cambia `version`.** Lo que falte en un móvil o en una copia antigua se rellena con `DEFAULTS`, así una actualización nunca borra entrenos.
+- **El recap semanal también se calcula del historial.** Funciona con las semanas ya pasadas y no guarda nada nuevo. Usa el objetivo de días actual, también para semanas anteriores.
 - **Los récords y la flor se calculan del historial**, no se guardan aparte. Así, borrar o corregir un entreno siempre cuadra.

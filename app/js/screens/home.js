@@ -1,12 +1,11 @@
 import { html, useState } from '../../vendor/preact-htm.js';
 import { startRoutine } from '../actions.js';
 import { countSets, dayKey, nextRoutine, trainedDays } from '../logic.js';
+import { showsOnHome } from '../recap.js';
 import { useStore } from '../store.js';
-import { Flower, Icon, go, useToday } from '../ui.js';
+import { Flower, Icon, TrainedWeek, go, useToday } from '../ui.js';
 import { MealSheet } from './meals.js';
-
-const LETTERS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-const DAYS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+import { RecapCard } from './recap.js';
 
 function NextWorkout({ state, trainedToday }) {
   const { active, routines, workouts } = state;
@@ -63,10 +62,8 @@ export function Home() {
         <p>${message}</p>
       </header>
       <div class="content">
-        <div class="week">
-          ${week.map((on, i) => html`
-            <div key=${i} class=${`${on ? 'on' : ''} ${i === today ? 'today' : ''}`} role="img" aria-label=${`${DAYS[i]}: ${on ? 'entrenado' : 'sin entreno'}`}><span>${on && html`<${Icon} name="check" size=${16} width=${3.5} />`}</span>${LETTERS[i]}</div>`)}
-        </div>
+        <${TrainedWeek} days=${week} today=${today} />
+        ${showsOnHome(state, dayKey(now)) && html`<${RecapCard} />`}
         <${NextWorkout} state=${state} trainedToday=${week[today]} />
         <${TodayMeals} meals=${state.meals} />
         ${last && html`
